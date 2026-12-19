@@ -21,10 +21,23 @@
 .room-row .qty-box input:disabled{background:#f1f4f7;opacity:.55}
 .room-summary{font-size:12px;color:var(--navy);background:#f6f9fb;border:1px dashed #cfdbe5;border-radius:9px;padding:10px 12px;margin-bottom:18px;line-height:1.6}
 .room-summary.warn{color:#8a3b08;background:#fff3e8;border-color:#f0c9a5}
+/* ===== Print preview modal (new) ===== */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,30,45,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal[hidden]{display:none}
+.modal-box{background:#eef2f6;border-radius:16px;width:min(900px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.modal-bar b{color:var(--navy);font-size:14px}
+.modal-bar .live.warn{color:#8a5c08;background:#fff3d9}
+.modal-body{padding:16px;overflow:auto;flex:1}
+.sheet-wrap{margin:0 auto}
+.sheet{width:794px;height:1123px;padding:45px;background:#fff;box-shadow:0 4px 18px rgba(22,50,77,.18);transform-origin:top left;overflow:hidden}
+.modal-actions{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;background:#fff;border-top:1px solid var(--line)}
+.paper.print-like{box-shadow:none;border:0;padding:0;min-height:0;width:100%}
+.print-like .paper-top{display:flex;padding-bottom:10px}.print-like .paper-brand{font-size:20px}.print-like .paper-title{font-size:16px;text-align:right;margin-top:0}.print-like .issued{text-align:right}.print-like h4{margin-top:13px}.print-like .detail-grid{gap:12px 18px}.print-like .detail strong{font-size:12px}.print-like .paper-bottom{margin-top:18px}
 @media(max-width:980px){.workspace{grid-template-columns:1fr}.preview-wrap{padding:14px}.paper{min-height:auto}.topbar{align-items:flex-start}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
 @media(max-width:580px){.shell{padding:15px}.topbar{display:block}.top-actions{margin-top:16px}.intro h2{font-size:22px}.stats{grid-template-columns:1fr}.stats .stat:last-child{grid-column:auto}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-body{padding:16px}.panel-head{padding:16px}.paper{padding:17px 15px}.paper-top{display:block}.paper-title{text-align:left;margin-top:14px}.issued{text-align:left}.detail-grid{gap:11px}.form-footer{align-items:flex-start;flex-direction:column}.room-row{flex-wrap:wrap}.room-row .qty-box{margin-left:30px}}
-@page{size:A4 landscape;margin:10mm}
-@media print{body{background:white}.shell{max-width:none;padding:0}.topbar,.intro,.stats,.panel:first-child,.preview-toolbar,.preview-note,.footer-note,.panel-head{display:none!important}.workspace{display:block}.panel{border:0;border-radius:0}.preview-wrap{padding:0;background:white}.paper{box-shadow:none;border:0;padding:5mm 8mm;min-height:0;width:100%;font-family:Arial,'Noto Sans Thai',sans-serif}.paper-top{padding-bottom:10px}.paper-brand{font-size:20px}.paper-title{font-size:16px}.paper h4{margin-top:13px}.detail-grid{gap:10px 22px}.detail strong{font-size:12px}.paper-bottom{margin-top:18px}.status,.amount.total,.amount.paid-row,.amount.balance{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@page{size:A4 portrait;margin:12mm}
+@media print{body{background:white}.shell{max-width:none;padding:0}.modal,.topbar,.intro,.stats,.panel:first-child,.preview-toolbar,.preview-note,.footer-note,.panel-head{display:none!important}.workspace{display:block}.panel{border:0;border-radius:0}.preview-wrap{padding:0;background:white}.paper{zoom:var(--fit,1);break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:0;padding:0;min-height:0;width:100%;font-family:Arial,'Noto Sans Thai',sans-serif}.paper-top{padding-bottom:10px}.paper-brand{font-size:20px}.paper-title{font-size:16px}.paper h4{margin-top:13px}.detail-grid{gap:12px 18px}.detail strong{font-size:12px}.paper-bottom{margin-top:18px}.status,.amount.total,.amount.paid-row,.amount.balance{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -60,6 +73,7 @@
 <h4>Stay Details · วันเข้าพัก</h4><div class="detail-grid"><div class="detail"><label>Check-in / วันเช็กอิน</label><strong id="pCheckin">—</strong></div><div class="detail"><label>Check-out / วันเช็กเอาต์</label><strong id="pCheckout">—</strong></div><div class="detail"><label>No. of Nights / จำนวนคืน</label><strong id="pNights">0 nights</strong></div><div class="detail"><label>Room Type / ประเภทห้อง</label><strong id="pType">—</strong></div><div class="detail"><label>Room Quantity / จำนวนห้อง</label><strong id="pQty">0</strong></div><div class="detail"><label>Room No. / หมายเลขห้องพัก</label><strong id="pRoomNo">—</strong></div></div>
 <h4>Price & Payment · ราคาและการชำระเงิน</h4><div id="pRooms"></div><div class="amount"><span>Room Subtotal / ราคารวมก่อนส่วนลด</span><strong id="pSubtotal">฿ 0.00</strong></div><div class="amount"><span>Discount / ส่วนลด</span><strong id="pDiscount">฿ 0.00</strong></div><div class="amount total"><span>Total Amount / ราคารวมทั้งสิ้น</span><strong id="pTotal">฿ 0.00</strong></div><div class="amount paid-row" id="rowPaid"><span>Amount Paid / ยอดที่ชำระแล้ว</span><strong id="pPaid">฿ 0.00</strong></div><div class="amount balance zero" id="rowBalance"><span>Outstanding Balance / ยอดคงเหลือที่ต้องชำระ</span><strong id="pBalance">฿ 0.00</strong></div><div class="amount"><span>Payment Status / สถานะการชำระ</span><strong><span class="status pending" id="pPayment">Pending / รอชำระ</span></strong></div><div class="payment-note" id="pPaymentNote">Please settle the outstanding balance / กรุณาชำระยอดคงเหลือ</div><div id="notesBlock" class="detail" style="margin-top:12px;display:none"><label>Special Requests / หมายเหตุ</label><strong id="pNotes"></strong></div>
 <div class="paper-bottom"><div><strong style="color:#173653">CONTACT US</strong><br>Tel: 053093388<br>Email: service.easyhotel2@easyhotel.co.th</div><div class="thanks">ขอบคุณที่เลือกใช้บริการของเรา<br>We look forward to welcoming you!</div></div></article><p class="preview-note">ตรวจสอบชื่อผู้เข้าพัก วันเข้าพัก ประเภทห้อง และยอดเงินให้ถูกต้องก่อนบันทึก PDF · Check all details before saving.</p></div></section></div><div class="footer-note">EASY HOTEL 2 · Booking Confirmation Tool · ข้อมูลไม่ถูกจัดเก็บถาวรในระบบนี้</div></div>
+<div class="modal" id="modal" hidden><div class="modal-box"><div class="modal-bar"><b>ตัวอย่างก่อนดาวน์โหลด · Print Preview (A4)</b><span class="live" id="fitBadge"></span></div><div class="modal-body" id="modalBody"><div class="sheet-wrap" id="sheetWrap"><div class="sheet" id="sheet"></div></div></div><div class="modal-actions"><button class="btn" type="button" id="mBack">← กลับไปแก้ไข / Back</button><button class="btn primary" type="button" id="mPrint">⇩ ดาวน์โหลด / พิมพ์เป็น PDF</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const fields=['guest','phone','email','issued','bookingNo','checkin','checkout','guests','roomNo','discount','paid','notes'];
@@ -154,11 +168,41 @@ function pdf(){
   if(!$('bookingForm').reportValidity())return;
   if(!selectedRooms().length){alert('กรุณาเลือกประเภทห้องอย่างน้อย 1 ประเภท / Please select at least one room type.');return;}
   if(calcNights()<1){alert('วันเช็กเอาต์ต้องอยู่หลังวันเช็กอิน / Check-out must be after check-in.');return;}
-  update();window.print();
+  update();openPreview();
 }
+/* ===== Print preview: A4 portrait, shrink-to-fit on one page ===== */
+const PAGE_W=794,PAGE_H=1123,PAGE_M=45;
+function scaleSheet(){
+  const s=Math.min(1,($('modalBody').clientWidth-32)/PAGE_W);
+  $('sheetWrap').style.width=(PAGE_W*s)+'px';
+  $('sheetWrap').style.height=(PAGE_H*s)+'px';
+  $('sheet').style.transform='scale('+s+')';
+}
+function openPreview(){
+  const sheet=$('sheet');sheet.innerHTML='';
+  const c=$('paper').cloneNode(true);
+  c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  c.removeAttribute('id');c.classList.add('print-like');
+  sheet.appendChild(c);
+  $('modal').hidden=false;document.body.style.overflow='hidden';
+  const avail=PAGE_H-2*PAGE_M,h=c.offsetHeight;
+  const fit=h>avail?Math.max(0.55,avail/h*0.98):1;
+  if(fit<1)c.style.zoom=fit;
+  $('paper').style.setProperty('--fit',fit);
+  const b=$('fitBadge');
+  b.className='live'+(fit<1?' warn':'');
+  b.textContent=fit<1?'● ย่อ '+Math.round(fit*100)+'% ให้พอดี 1 หน้า':'● พอดี 1 หน้า A4 แนวตั้ง';
+  scaleSheet();
+}
+function closePreview(){$('modal').hidden=true;document.body.style.overflow='';}
 buildRoomList();
 fields.forEach(id=>$(id).addEventListener('input',update));
 $('pdfBtn').addEventListener('click',pdf);$('pdfTop').addEventListener('click',pdf);
+$('mBack').addEventListener('click',closePreview);
+$('mPrint').addEventListener('click',()=>window.print());
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closePreview();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closePreview();});
+window.addEventListener('resize',()=>{if(!$('modal').hidden)scaleSheet();});
 $('resetBtn').addEventListener('click',()=>{if(confirm('เริ่มใบจองใหม่หรือไม่? ข้อมูลที่กรอกในหน้านี้จะหายไป / Start a new booking? Current unsaved data will be cleared.')){$('bookingForm').reset();defaults();update();window.scrollTo({top:0,behavior:'smooth'});}});
 defaults();update();
 </script></body></html>
