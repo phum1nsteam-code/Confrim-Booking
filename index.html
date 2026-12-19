@@ -33,11 +33,50 @@
 .sheet{width:794px;height:1123px;padding:45px;background:#fff;box-shadow:0 4px 18px rgba(22,50,77,.18);transform-origin:top left;overflow:hidden}
 .modal-actions{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;background:#fff;border-top:1px solid var(--line)}
 .paper.print-like{box-shadow:none;border:0;padding:0;min-height:0;width:100%}
-.print-like .paper-top{display:flex;padding-bottom:10px}.print-like .paper-brand{font-size:20px}.print-like .paper-title{font-size:16px;text-align:right;margin-top:0}.print-like .issued{text-align:right}.print-like h4{margin-top:13px}.print-like .detail-grid{gap:12px 18px}.print-like .detail strong{font-size:12px}.print-like .paper-bottom{margin-top:18px}
+.print-like .paper-top{display:flex;padding-bottom:10px}.print-like .paper-brand{font-size:20px}.print-like .paper-title{font-size:16px;text-align:right;margin-top:0}.print-like .issued{text-align:right}.print-like h4{margin-top:18px}.print-like .detail-grid{gap:12px 18px}.print-like .detail strong{font-size:12px}.print-like .paper-bottom{margin-top:26px}
+/* compact info cells that match the room table */
+.detail-grid.info-grid{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.detail-grid.info-grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.info-grid .detail{background:#fff;padding:7px 10px}
+.info-grid .detail label{font-size:8.5px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.2px}
+.info-grid .detail strong{font-size:11px}
+@media(max-width:580px){.detail-grid.info-grid.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.print-like .detail-grid.info-grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.room-table{width:100%;border-collapse:collapse;margin:2px 0 10px;font-size:11px}
+.room-table th{background:#eaf2f8;color:var(--navy);font-size:9.5px;font-weight:800;text-align:right;padding:8px 8px;border-bottom:1.5px solid var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.room-table th:first-child,.room-table td:first-child{text-align:left}
+.room-table td{padding:9px 8px;text-align:right;border-bottom:1px solid #eef1f4;white-space:nowrap}
+.room-table td:first-child{white-space:normal;font-weight:700;color:var(--navy)}
+.room-table td:last-child{font-weight:800;color:var(--navy)}
+.room-table .empty td{text-align:center;color:var(--muted);font-weight:400;white-space:normal}
+.room-table th small{display:block;font-weight:400;font-size:8px;color:var(--muted);margin-top:2px}
+/* bordered table frame, same look as the info cells */
+.room-table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:2px 0 12px}
+.room-table th,.room-table td{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.room-table th{border-bottom:1.5px solid var(--navy)}
+.room-table th:last-child,.room-table td:last-child{border-right:0}
+.room-table tfoot td{background:#f7f9fb;padding:8px;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.room-table tfoot td:first-child{text-align:right;color:var(--muted);font-weight:500;white-space:normal}
+.room-table tfoot td:last-child{font-weight:800;color:var(--navy)}
+.room-table tfoot tr:last-child td{border-bottom:0}
+/* ===== Payment summary: even rhythm, aligned edges, grouped status ===== */
+.paper h4{margin:22px 0 11px}
+.summary{display:grid;gap:8px;margin-top:14px}
+.summary .amount{margin:0;border:0;border-radius:8px;padding:11px 16px;font-size:11.5px;align-items:center;background:#f7f9fb}
+.summary .amount.total{background:var(--navy);color:#fff;padding:15px 16px;font-size:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.summary .amount.paid-row{background:#f7f9fb;color:var(--ink);font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.summary .amount.paid-row.ok{background:#1f8a5b;color:#fff;font-weight:800;padding:13px 16px;font-size:13px}
+.summary .amount.balance.due{background:#fff1e6;color:#8a2d0a;padding:13px 16px;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.summary .amount.balance.zero{background:transparent;color:#7b8794;font-weight:500;font-size:11px;padding:4px 16px}
+.status-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:6px;padding:14px 16px 0;border-top:1px solid var(--line);font-size:11px}
+.status-row .lbl{display:block;font-weight:700;color:var(--ink)}
+.status-row .payment-note{margin:5px 0 0;padding:0;border:0;font-size:10px;line-height:1.5;color:var(--muted)}
+.status-row .status{flex:none;font-size:9.5px;padding:6px 10px}
+#notesBlock{margin-top:18px!important}
 @media(max-width:980px){.workspace{grid-template-columns:1fr}.preview-wrap{padding:14px}.paper{min-height:auto}.topbar{align-items:flex-start}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
 @media(max-width:580px){.shell{padding:15px}.topbar{display:block}.top-actions{margin-top:16px}.intro h2{font-size:22px}.stats{grid-template-columns:1fr}.stats .stat:last-child{grid-column:auto}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-body{padding:16px}.panel-head{padding:16px}.paper{padding:17px 15px}.paper-top{display:block}.paper-title{text-align:left;margin-top:14px}.issued{text-align:left}.detail-grid{gap:11px}.form-footer{align-items:flex-start;flex-direction:column}.room-row{flex-wrap:wrap}.room-row .qty-box{margin-left:30px}}
 @page{size:A4 portrait;margin:12mm}
-@media print{body{background:white}.shell{max-width:none;padding:0}.modal,.topbar,.intro,.stats,.panel:first-child,.preview-toolbar,.preview-note,.footer-note,.panel-head{display:none!important}.workspace{display:block}.panel{border:0;border-radius:0}.preview-wrap{padding:0;background:white}.paper{zoom:var(--fit,1);break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:0;padding:0;min-height:0;width:100%;font-family:Arial,'Noto Sans Thai',sans-serif}.paper-top{padding-bottom:10px}.paper-brand{font-size:20px}.paper-title{font-size:16px}.paper h4{margin-top:13px}.detail-grid{gap:12px 18px}.detail strong{font-size:12px}.paper-bottom{margin-top:18px}.status,.amount.total,.amount.paid-row,.amount.balance{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body{background:white}.shell{max-width:none;padding:0}.modal,.topbar,.intro,.stats,.panel:first-child,.preview-toolbar,.preview-note,.footer-note,.panel-head{display:none!important}.workspace{display:block}.panel{border:0;border-radius:0}.preview-wrap{padding:0;background:white}.paper{zoom:var(--fit,1);break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:0;padding:0;min-height:0;width:100%;font-family:Arial,'Noto Sans Thai',sans-serif}.paper-top{padding-bottom:10px}.paper-brand{font-size:20px}.paper-title{font-size:16px}.paper h4{margin-top:18px}.detail-grid{gap:12px 18px}.detail strong{font-size:12px}.paper-bottom{margin-top:26px}.status,.amount.total,.amount.paid-row,.amount.balance{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -69,9 +108,9 @@
 <div class="form-footer"><span class="hint">ข้อมูลจะอยู่ในหน้านี้ชั่วคราวเท่านั้น<br>No booking data is saved permanently.</span><button class="btn primary" type="button" id="pdfBtn">⇩ ดาวน์โหลด / พิมพ์เป็น PDF</button></div>
 </form></div></section>
 <section class="panel"><div class="panel-head"><div><h3>ตัวอย่างใบยืนยันการจอง</h3><p>Live preview · ตรวจสอบก่อนดาวน์โหลด</p></div><span class="step">STEP 02 · PREVIEW</span></div><div class="preview-wrap"><div class="preview-toolbar"><b>HOTEL BOOKING CONFIRMATION</b><span class="live">● LIVE PREVIEW</span></div><article class="paper" id="paper"><div class="paper-top"><div><div class="paper-brand">EASY HOTEL 2</div><div class="paper-tag">STAY · RELAX · ENJOY</div></div><div class="paper-title">BOOKING CONFIRMATION<small>ใบยืนยันการจองห้องพัก</small></div></div><div class="issued">Issued Date / วันที่ออกเอกสาร: <strong id="pIssued">—</strong><br>Booking Ref / เลขที่ใบจอง: <strong id="pBookingNo">—</strong></div>
-<h4>Guest Information · ข้อมูลผู้เข้าพัก</h4><div class="detail-grid"><div class="detail"><label>Guest Name / ชื่อ-นามสกุล</label><strong id="pGuest">—</strong></div><div class="detail"><label>Contact Number / เบอร์โทรติดต่อ</label><strong id="pPhone">—</strong></div><div class="detail"><label>Email / อีเมล</label><strong id="pEmail">—</strong></div><div class="detail"><label>Guests / จำนวนผู้เข้าพัก</label><strong id="pGuests">1</strong></div></div>
-<h4>Stay Details · วันเข้าพัก</h4><div class="detail-grid"><div class="detail"><label>Check-in / วันเช็กอิน</label><strong id="pCheckin">—</strong></div><div class="detail"><label>Check-out / วันเช็กเอาต์</label><strong id="pCheckout">—</strong></div><div class="detail"><label>No. of Nights / จำนวนคืน</label><strong id="pNights">0 nights</strong></div><div class="detail"><label>Room Type / ประเภทห้อง</label><strong id="pType">—</strong></div><div class="detail"><label>Room Quantity / จำนวนห้อง</label><strong id="pQty">0</strong></div><div class="detail"><label>Room No. / หมายเลขห้องพัก</label><strong id="pRoomNo">—</strong></div></div>
-<h4>Price & Payment · ราคาและการชำระเงิน</h4><div id="pRooms"></div><div class="amount"><span>Room Subtotal / ราคารวมก่อนส่วนลด</span><strong id="pSubtotal">฿ 0.00</strong></div><div class="amount"><span>Discount / ส่วนลด</span><strong id="pDiscount">฿ 0.00</strong></div><div class="amount total"><span>Total Amount / ราคารวมทั้งสิ้น</span><strong id="pTotal">฿ 0.00</strong></div><div class="amount paid-row" id="rowPaid"><span>Amount Paid / ยอดที่ชำระแล้ว</span><strong id="pPaid">฿ 0.00</strong></div><div class="amount balance zero" id="rowBalance"><span>Outstanding Balance / ยอดคงเหลือที่ต้องชำระ</span><strong id="pBalance">฿ 0.00</strong></div><div class="amount"><span>Payment Status / สถานะการชำระ</span><strong><span class="status pending" id="pPayment">Pending / รอชำระ</span></strong></div><div class="payment-note" id="pPaymentNote">Please settle the outstanding balance / กรุณาชำระยอดคงเหลือ</div><div id="notesBlock" class="detail" style="margin-top:12px;display:none"><label>Special Requests / หมายเหตุ</label><strong id="pNotes"></strong></div>
+<h4>Guest Information · ข้อมูลผู้เข้าพัก</h4><div class="detail-grid info-grid"><div class="detail"><label>Guest Name / ชื่อ-นามสกุล</label><strong id="pGuest">—</strong></div><div class="detail"><label>Contact Number / เบอร์โทรติดต่อ</label><strong id="pPhone">—</strong></div><div class="detail"><label>Email / อีเมล</label><strong id="pEmail">—</strong></div><div class="detail"><label>Guests / จำนวนผู้เข้าพัก</label><strong id="pGuests">1</strong></div></div>
+<h4>Stay Details · วันเข้าพัก</h4><div class="detail-grid info-grid cols3"><div class="detail"><label>Check-in / วันเช็กอิน</label><strong id="pCheckin">—</strong></div><div class="detail"><label>Check-out / วันเช็กเอาต์</label><strong id="pCheckout">—</strong></div><div class="detail"><label>No. of Nights / จำนวนคืน</label><strong id="pNights">0 nights</strong></div><div class="detail"><label>Room Type / ประเภทห้อง</label><strong id="pType">—</strong></div><div class="detail"><label>Room Quantity / จำนวนห้อง</label><strong id="pQty">0</strong></div><div class="detail"><label>Room No. / หมายเลขห้องพัก</label><strong id="pRoomNo">—</strong></div></div>
+<h4>Price & Payment · ราคาและการชำระเงิน</h4><div id="pRooms"></div><div class="summary"><div class="amount total"><span>Total Amount / ราคารวมทั้งสิ้น</span><strong id="pTotal">฿ 0.00</strong></div><div class="amount paid-row" id="rowPaid"><span>Amount Paid / ยอดที่ชำระแล้ว</span><strong id="pPaid">฿ 0.00</strong></div><div class="amount balance zero" id="rowBalance"><span>Outstanding Balance / ยอดคงเหลือที่ต้องชำระ</span><strong id="pBalance">฿ 0.00</strong></div><div class="status-row"><div><span class="lbl">Payment Status / สถานะการชำระ</span><div class="payment-note" id="pPaymentNote">Please settle the outstanding balance / กรุณาชำระยอดคงเหลือ</div></div><span class="status pending" id="pPayment">Pending / รอชำระ</span></div></div><div id="notesBlock" class="detail" style="margin-top:12px;display:none"><label>Special Requests / หมายเหตุ</label><strong id="pNotes"></strong></div>
 <div class="paper-bottom"><div><strong style="color:#173653">CONTACT US</strong><br>Tel: 053093388<br>Email: service.easyhotel2@easyhotel.co.th</div><div class="thanks">ขอบคุณที่เลือกใช้บริการของเรา<br>We look forward to welcoming you!</div></div></article><p class="preview-note">ตรวจสอบชื่อผู้เข้าพัก วันเข้าพัก ประเภทห้อง และยอดเงินให้ถูกต้องก่อนบันทึก PDF · Check all details before saving.</p></div></section></div><div class="footer-note">EASY HOTEL 2 · Booking Confirmation Tool · ข้อมูลไม่ถูกจัดเก็บถาวรในระบบนี้</div></div>
 <div class="modal" id="modal" hidden><div class="modal-box"><div class="modal-bar"><b>ตัวอย่างก่อนดาวน์โหลด · Print Preview (A4)</b><span class="live" id="fitBadge"></span></div><div class="modal-body" id="modalBody"><div class="sheet-wrap" id="sheetWrap"><div class="sheet" id="sheet"></div></div></div><div class="modal-actions"><button class="btn" type="button" id="mBack">← กลับไปแก้ไข / Back</button><button class="btn primary" type="button" id="mPrint">⇩ ดาวน์โหลด / พิมพ์เป็น PDF</button></div></div></div>
 <script>
@@ -144,9 +183,9 @@ function update(){
   else if(paid>0){payment='Partially Paid / ชำระบางส่วน';note='A balance remains to be paid / ยังมียอดคงเหลือที่ต้องชำระ';}
 
   /* preview: one line per selected room type */
-  $('pRooms').innerHTML=rooms.length?rooms.map(r=>
-    '<div class="amount"><span>'+r.name+' · '+r.qty+' room'+(r.qty===1?'':'s')+' × '+nights+' night'+(nights===1?'':'s')+' × '+money(r.rate)+'</span><strong>'+money(r.qty*r.rate*nights)+'</strong></div>'
-  ).join(''):'<div class="amount"><span>— No room selected / ยังไม่ได้เลือกห้อง —</span><strong>'+money(0)+'</strong></div>';
+  $('pRooms').innerHTML='<table class="room-table"><thead><tr><th>ห้องพัก<small>Room</small></th><th>จำนวนห้อง<small>Qty</small></th><th>จำนวนคืน<small>Nights</small></th><th>ราคา/ห้อง/คืน<small>Rate</small></th><th>ราคารวม<small>Amount</small></th></tr></thead><tbody>'+
+    (rooms.length?rooms.map(r=>'<tr><td>'+r.name+'</td><td>'+r.qty+'</td><td>'+nights+'</td><td>'+money(r.rate)+'</td><td>'+money(r.qty*r.rate*nights)+'</td></tr>').join(''):'<tr class="empty"><td colspan="5">— ยังไม่ได้เลือกห้อง / No room selected —</td></tr>')+
+    '</tbody><tfoot><tr><td colspan="4">ราคารวมก่อนส่วนลด / Room Subtotal</td><td id="pSubtotal">฿ 0.00</td></tr><tr><td colspan="4">ส่วนลด / Discount</td><td id="pDiscount">฿ 0.00</td></tr></tfoot></table>';
 
   const vals={
     pIssued:dateOnly($('issued').value)||'—',pBookingNo:safe($('bookingNo').value),pGuest:safe($('guest').value),pPhone:safe($('phone').value),pEmail:safe($('email').value),
